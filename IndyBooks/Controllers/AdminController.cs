@@ -25,11 +25,14 @@ namespace IndyBooks.Controllers
             var searchResults = searchVM.HalfPriceSale ?
             new SearchResultsVM { 
                 Books = _repo.SaleResults,
-                isSale = true
+                isSale = true,
+                TotalSalePrice = _repo.TotalSalePrice
             } : 
             new SearchResultsVM { 
                 Books = _repo.searchResults(searchVM).ToList(),
-                isSale = false
+                isSale = false,
+    
+                
             }; 
 
             return View("SearchResults", searchResults);

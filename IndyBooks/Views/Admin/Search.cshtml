@@ -8,14 +8,28 @@
 <form asp-action="Search" asp-controller="Admin">
     <fieldset>
         <field>
-        <label asp-for="Title"></label>
-        <input asp-for="Title" />
+            <label asp-for="Title"></label>
+            <input asp-for="Title" />
         </field>
         <field>
- <!--TODO: Add form fields with labels for the additional search criteria  -->
+            <label asp-for="Author"></label>
+            <input asp-for="Author" />
+        </field>
 
-        <label asp-for="HalfPriceSale"></label>
-        <input type="checkbox" asp-for="HalfPriceSale" />
+        <field>
+            <label asp-for="MinPrice"></label>
+            <input asp-for="MinPrice" />
+        </field>
+
+        <field>
+            <label asp-for="MaxPrice"></label>
+            <input asp-for="MaxPrice" />
+        </field>
+
+        <field>
+            <label asp-for="HalfPriceSale"></label>
+            <input type="checkbox" asp-for="HalfPriceSale" />
+        </field>
     </fieldset>
-       <input type="submit" value="Search"/>
+    <input type="submit" value="Search"/>
 </form>
