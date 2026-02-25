@@ -15,9 +15,24 @@ namespace IndyBooks.Services
             if (dbContext.Books.Any()) return;
 
             //  TODO: Create two additional books in the seed data 
-            //         then update the database using dotnet-ef database commands
+            //         then update the database using dotnet-ef database commands (done)
             //
             var Books = new Book[] {
+                new Book
+                {
+                    Title = "How to Not Get Arrested",
+                    Author = "Pope Francis",
+                    Price = 15000.00M,
+                    Year = "2025"
+                },
+                new Book
+                {
+                    Title = "Jean Paul John's Fantastic Journey",
+                    Author = "Jean Paul John",
+                    Edition = "1",  
+                    Price = 0.01M,
+                    Year = "2028"
+                },
                 new Book
                 {
                     Title = "Pride and Prejudice",
