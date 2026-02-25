@@ -68,11 +68,77 @@ public class SearchTests
         Assert.Equal("The Great Gatsby", results[0].Title);
     }
     
-    //TODO: Add Additional tests to get 100% coverage of Repository
     [Fact]
     public void SearchContainsAllBooksLessThanMaxPrice()
     {
+        // Arrange
+        using var context = new IndyBooksDataContext(_dbContextOptions);
+        repository = new Repository(context);
         
+        var searchVM = new SearchVM { MaxPrice = 20m };
+
+        // Act
+        var results = repository.searchResults(searchVM).ToList();
+
+        // Assert
+        Assert.Single(results);
+        Assert.Equal("The Great Gatsby", results[0].Title);
+        Assert.True(results[0].Price <= 20m);
+    }
+
+
+    // ADDED TEST: Filters by Author
+    // ADDED TEST: Filters by MinPrice
+    // ADDED TEST: Filters by HalfPriceSale
+    // ADDED TEST: TotalSalePrice property
+
+    [Fact]
+    public void SearchFiltersByAuthorEndingWith()
+    {
+        using var context = new IndyBooksDataContext(_dbContextOptions);
+        repository = new Repository(context);
+        var searchVM = new SearchVM { Author = "Orwell" };
+
+        var results = repository.searchResults(searchVM).ToList();
+
+        Assert.Single(results);
+        Assert.Equal("George Orwell", results[0].Author);
+    }
+
+    [Fact]
+   public void SearchFiltersByMinPrice()
+    {
+        using var context = new IndyBooksDataContext(_dbContextOptions);
+        repository = new Repository(context);
+        
+        var searchVM = new SearchVM { MinPrice = 70m, MaxPrice = 1000m };
+
+        var results = repository.searchResults(searchVM).ToList();
+
+        Assert.Single(results);
+        Assert.Equal(96m, results[0].Price);
+    }
+
+    [Fact]
+    public void SearchReturnsDiscountedPricesWhenHalfPriceSaleIsTrue()
+    {
+        using var context = new IndyBooksDataContext(_dbContextOptions);
+        repository = new Repository(context);
+        var searchVM = new SearchVM { HalfPriceSale = true };
+
+        var results = repository.searchResults(searchVM).ToList();
+
+        Assert.Single(results);
+        Assert.Equal(48m, results[0].Price);
+    }
+
+    [Fact]
+    public void TotalSalePriceCorrectlySumsDiscountedBooks()
+    {
+        using var context = new IndyBooksDataContext(_dbContextOptions);
+        repository = new Repository(context);
+        
+        Assert.Equal(48m, repository.TotalSalePrice);
     }
 
     

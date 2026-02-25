@@ -38,11 +38,16 @@
         </tr>
     }
     @if(Model.isSale)
-        { //TODO: Display the total sale price
-            <tr><td colspan="4" align="right"><b>Total Sale Cost:</b>
-               
-            </td></tr>
-        }
+    {
+        <tr>
+            <td colspan="4" align="right">
+                <b>Total Sale Cost:</b>
+            </td>
+            <td class="rightedge">
+                <b>@Model.TotalSalePrice.ToString(format: "C")</b>
+            </td>
+        </tr>
+    }
 </table>
 
 

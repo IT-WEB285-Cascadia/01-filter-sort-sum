@@ -12,11 +12,10 @@ namespace IndyBooks.Services
         internal static void Initialize(IndyBooksDataContext dbContext)
         {
             ArgumentNullException.ThrowIfNull(dbContext, nameof(dbContext));
+
+            //Is this the line that prevents the databse from being updated returning nothing if there is already books?
             if (dbContext.Books.Any()) return;
 
-            //  TODO: Create two additional books in the seed data 
-            //         then update the database using dotnet-ef database commands
-            //
             var Books = new Book[] {
                 new Book
                 {
@@ -858,6 +857,24 @@ namespace IndyBooks.Services
                     Edition = "1",
                     Price = 30.00M,
                     Year = "1994"
+                },
+
+                //TWO ADDED BOOKS
+                new Book
+                {
+                    Title = "Lord Of The Rings",
+                    Author = "JRR Tollkien",
+                    Edition = "1",
+                    Price = 10.00M,
+                    Year = "1954"
+                },
+                new Book
+                {
+                    Title = "1984",
+                    Author = "George Orwell",
+                    Edition = "1",
+                    Price = 60.00M,
+                    Year = "1949"
                 }
             };
 
